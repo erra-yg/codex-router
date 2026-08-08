@@ -1,0 +1,30 @@
+[package]
+name = "codex-router"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# codex-router: a localhost codex(Responses) ↔ chat-completions translation router.
+# Lets the Codex CLI (Responses-API-only since it dropped `wire_api = "chat"`) talk
+# to any OpenAI-compatible chat backend (GLM, opencode-go DeepSeek, ...).
+# Vendored translation core from farion1231/cc-switch (proxy/providers/*), stripped
+# of Tauri/DB/multi-provider-failover. Config comes from env (CCR_* variables).
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytes = "1"
+futures = "0.3"
+async-stream = "0.3"
+url = "2"
+log = "0.4"
+env_logger = "0.11"
+hyper = "1"
+sha2 = "0.10"
+thiserror = "1"
+
+[profile.release]
+opt-level = 2
