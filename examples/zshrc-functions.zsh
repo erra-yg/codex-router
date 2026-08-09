@@ -8,7 +8,7 @@
 #   ~/.config/codex-router/oc.env   ->   export OC_TOKEN=sk-...
 # and `source` it from your .zshrc (or read it at call time). NEVER hard-code a
 # token in this file or pass it on the command line. (The author's real setup uses
-# a private claude-profiles secret store; the env approach here is the portable one.)
+# a private llm-profile secret store; the env approach here is the portable one.)
 
 # >>> codex multi-provider launchers (shared ~/.codex; local Responses↔chat router) >>>
 
